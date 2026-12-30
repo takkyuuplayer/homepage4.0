@@ -7,7 +7,6 @@ import {
   ViewerProtocolPolicy,
 } from "aws-cdk-lib/aws-cloudfront";
 import { HttpOrigin } from "aws-cdk-lib/aws-cloudfront-origins";
-import { Policy, PolicyStatement, Role } from "aws-cdk-lib/aws-iam";
 import { Architecture } from "aws-cdk-lib/aws-lambda";
 import { RetentionDays } from "aws-cdk-lib/aws-logs";
 import { Construct } from "constructs";
@@ -43,17 +42,5 @@ export class ProvisionStack extends cdk.Stack {
     new cdk.CfnOutput(this, "Homepage4Url", {
       value: `https://${distribution.distributionDomainName}/`,
     });
-
-    const role = Role.fromRoleName(this, "DeployRole", "DeployRole");
-    role.attachInlinePolicy(
-      new Policy(this, "LambdaDeployPolicy", {
-        statements: [
-          new PolicyStatement({
-            actions: ["lambda:UpdateFunctionCode"],
-            resources: [lambda.functionArn],
-          }),
-        ],
-      })
-    );
   }
 }

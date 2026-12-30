@@ -1,5 +1,4 @@
 .PHONY: node_modules src/i18n/locales.json
-Bucket=takkyuuplayer.com
 
 all: node_modules src/i18n/locales.json
 
@@ -15,6 +14,3 @@ src/i18n/locales.json:
 
 build:
 	npm run build
-
-deploy:
-	aws s3 sync public s3://${Bucket} --acl public-read --delete
