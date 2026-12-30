@@ -18,6 +18,4 @@ Homepage 4.0 following [AWS SAM](https://github.com/awslabs/serverless-applicati
 - [GatsbyJS](https://www.gatsbyjs.org/)
 - [TypeScript](https://www.typescriptlang.org/)
 
-### Deployment
-
-- [AWS Command Line Interface](https://docs.aws.amazon.com/cli/index.html)
+The site remains available as an archive. Automated deployments were retired after the move to Cloudflare Workers.
